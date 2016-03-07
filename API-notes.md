@@ -18,10 +18,10 @@ curl -H "Authorization: Basic XXXXXXXX" \
 curl -H "Authorization: Basic XXXXXXXX" \
      "http://localhost:8080/api/manifests?catalogs=testing&api_fields=filename,catalogs"
 curl -H "Authorization: Basic XXXXXXXX" \
-     "http://localhost:8080/api/manifests/site_default”
+     "http://localhost:8080/api/manifests/site_default"
 
 curl -H "Authorization: Basic XXXXXXXX" \
-     "http://localhost:8080/api/pkgsinfo?receipts=com.microsoft&api_fields=filename”
+     "http://localhost:8080/api/pkgsinfo?receipts=com.microsoft&api_fields=filename"
 curl -H "Authorization: Basic XXXXXXXX" \
      "http://localhost:8080/api/pkgsinfo/?installer_item_location=.mobileconfig&api_fields=filename,installer_item_location"
 ```
@@ -40,7 +40,7 @@ curl -H "Authorization: Basic XXXXXXXX" \
 curl -H "Authorization: Basic XXXXXXXX" \
      -H "Content-Type: application/json" \
      -X PUT \
-     --data '{ "filename": "fakepkg-1.0.plist", "name": "fakepkg", "catalogs": [“production"], "display_name": "Example pkg"}' \
+     --data '{ "filename": "fakepkg-1.0.plist", "name": "fakepkg", "catalogs": ["production"], "display_name": "Example pkg"}' \
      http://localhost:8080/api/pkgsinfo/fakepkg-1.0.plist
 ```
 
