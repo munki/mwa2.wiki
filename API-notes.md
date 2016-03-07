@@ -31,16 +31,24 @@ curl -H "Authorization: Basic XXXXXXXX" \
 curl -H "Authorization: Basic XXXXXXXX" \
      -H "Content-Type: application/json" \
      -X POST \
-     --data '{ "filename": "fakepkg-1.0.plist", "name": "fakepkg", "catalogs": ["testing"],"display_name": "Example pkg"}' \
+     --data '{"filename": "fakepkg-1.0.plist", "name": "fakepkg", "catalogs": ["testing"], "display_name": "Example pkg"}' \
      http://localhost:8080/api/pkgsinfo
+```
+alternately:
+```
+curl -H "Authorization: Basic XXXXXXXX" \
+     -H "Content-Type: application/json" \
+     -X POST \
+     --data '{"name": "fakepkg", "catalogs": ["testing"], "display_name": "Example pkg"}' \
+     http://localhost:8080/api/pkgsinfo/fakepkg-1.0.plist
 ```
 
 #### PUT:
 ```
 curl -H "Authorization: Basic XXXXXXXX" \
      -H "Content-Type: application/json" \
-     -X PUT \
-     --data '{ "filename": "fakepkg-1.0.plist", "name": "fakepkg", "catalogs": ["production"], "display_name": "Example pkg"}' \
+     -X POST \
+     --data '{"name": "fakepkg", "catalogs": ["testing"], "display_name": "Example pkg"}' \
      http://localhost:8080/api/pkgsinfo/fakepkg-1.0.plist
 ```
 
