@@ -8,7 +8,7 @@ Authentication is shared with the rest of MWA2. Currently only HTTP BASIC auth i
 
 Create a Base64-encoded value to use with an authorization header:   
 ```
-% python -c 'import base64; print "Authorization: Basic %s" % base64.b64encode("username:password")'
+python -c 'import base64; print "Authorization: Basic %s" % base64.b64encode("username:password")'
 Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=
 ```
 
