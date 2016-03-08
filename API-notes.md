@@ -1,6 +1,6 @@
 MWA2 supports a basic API for reading from and writing to the Munki repo.
 
-manifests and pkgsinfo endpoints are supported. GET, POST, PUT, PATCH and DELETE are supported.
+manifests and pkgsinfo endpoints are supported. For these endpoints, the GET, POST, PUT, PATCH and DELETE methods are supported.
 
 pkgs and icons endpoints are also supported: for these only GET, POST and DELETE are supported.
 
