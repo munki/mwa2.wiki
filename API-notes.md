@@ -18,24 +18,37 @@ Some examples of interacting with the API (where the server is running at http:/
 
 #### GET:
 ```
+##Get all manifests##
 curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" http://localhost:8080/api/manifests
+
+##Get all manifests, returning just the filenames##
 curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
      "http://localhost:8080/api/manifests?api_fields=filename"
+
+##Get all manifests that have testing in their catalogs##
 curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
      "http://localhost:8080/api/manifests?catalogs=testing"
+
+##Get all manifests that have testing in their catalogs, returning the filename and the catalog list##
 curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
      "http://localhost:8080/api/manifests?catalogs=testing&api_fields=filename,catalogs"
+
+##Get a specific manifest##
 curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
      "http://localhost:8080/api/manifests/site_default"
 
+##Get all pkginfo items that have 'com.microsoft' in their receipts, returning only the filenames##
 curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
      "http://localhost:8080/api/pkgsinfo?receipts=com.microsoft&api_fields=filename"
+
+##Get all pkginfo items that install configuration profiles, returning the filenames and the installer_item_location##
 curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
      "http://localhost:8080/api/pkgsinfo/?installer_item_location=.mobileconfig&api_fields=filename,installer_item_location"
 ```
 
 #### POST:
 ```
+##Create a new pkginfo item##
 curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
      -H "Content-Type: application/json" \
      -X POST \
@@ -53,6 +66,7 @@ curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
 
 #### PUT:
 ```
+##Replace an existing pkginfo item##
 curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
      -H "Content-Type: application/json" \
      -X POST \
@@ -62,6 +76,7 @@ curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
 
 #### PATCH:
 ```
+##Change the value of specific keys in an existing pkginfo item##
 curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
      -H "Content-Type: application/json" \
      -X PATCH \
@@ -71,6 +86,7 @@ curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
 
 #### DELETE:
 ```
+##Delete a new pkginfo item##
 curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
      -X DELETE \
      http://localhost:8080/api/pkgsinfo/fakepkg-1.0.plist
