@@ -26,6 +26,10 @@ If you aren't using bash as your interactive shell, type `bash` and hit return
 (mwa2_env)# pip install Django==1.9.1
 (mwa2_env)# pip install django-wsgiserver==0.8.0rc1
 ```
+(optional, if you plan to setup LDAP authentication)
+```
+(mwa2_env)# pip install django-auth-ldap
+```
 
 ####Fix django-webserver to work with Django 1.9.x
 Edit `mwa2_env/lib/python2.7/site-packages/django_wsgiserver/management/commands/runwsgiserver.py`.  
@@ -56,6 +60,19 @@ Checking connectivity... done.
 Checking out files: 100% (452/452), done.
 ```
 
+####Clone the munkitools into the virtual environment
+MWA2 makes use of `makecatalogs` from Munki. You can just copy it locally into the virtual environment, or you can do what we do here, which is to clone the entire Munki project here, which allows us to update `makecatalogs` easily with a future `git pull`.
+```
+(mwa2_env)# git clone https://github.com/munki/munki.git
+Cloning into 'munki'...
+remote: Counting objects: 15612, done.
+remote: Compressing objects: 100% (12/12), done.
+remote: Total 15612 (delta 4), reused 0 (delta 0), pack-reused 15600
+Receiving objects: 100% (15612/15612), 36.39 MiB | 2.41 MiB/s, done.
+Resolving deltas: 100% (11208/11208), done.
+Checking connectivity... done.
+```
+
 ####Duplicate and edit settings.py
 ```
 (mwa2_env)# cp mwa2/munkiwebadmin/settings_template.py mwa2/munkiwebadmin/settings.py
@@ -71,6 +88,11 @@ APPNAME = 'MunkiWebAdmin2'
 # MUNKI_REPO_DIR holds the local filesystem path to the Munki repo
 MUNKI_REPO_DIR = '/automounted/nfs/path/munki_repo'
 #MUNKI_REPO_DIR = '/Volumes/repo
+```
+Edit line 242 of `mwa2/munkiwebadmin/settings.py` to point `MAKECATALOGS_PATH` to a copy of the `makecatalogs` tool. If you used `git clone` to get a copy of the Munki tools as suggested above, it will be in the `munki/code/client/` directory.
+```
+# path to the makecatalogs binary
+MAKECATALOGS_PATH = '/path/to/mwa2_env/munki/code/client/makecatalogs'
 ```
 
 ####Initialize the app database
@@ -97,7 +119,7 @@ Running migrations:
   Applying sessions.0001_initial... OK
 ```
 
-###Create the superuser
+####Create the superuser
 ```
 (mwa2_env)[root@vmmunki mwa2]# python mwa2/manage.py createsuperuser
 Username (leave blank to use 'root'): root (or whatever you'd like)
@@ -107,7 +129,7 @@ Password (again):
 Superuser created successfully.
 ```
 
-###Start the development web server
+####Start the development web server
 ```
 (mwa2_env)[root@vmmunki mwa2]# python mwa2/manage.py runwsgiserver host=0.0.0.0 port=8080
 Validating models..
@@ -118,6 +140,42 @@ cherrypy django_wsgiserver is running at http://0.0.0.0:8080/
 Quit the server with CONTROL-C.
 ```
 
-###Test the server
-In a web browser, navigate to http://[hostname_or_ip_of_the_rhel7_box]:8080
+####Test the server
+In a web browser, navigate to `http://[hostname_or_ip_of_the_rhel7_box]:8080`
 
+###Optional/advanced
+
+####Configure LDAP authentication
+Edit lines 167-191 of `mwa2/munkiwebadmin/settings.py`.  
+See https://pythonhosted.org/django-auth-ldap/authentication.html#server-config for detailed documentation.  
+Be sure to set `USE_LDAP` to `True`.
+```
+# django ldap auth
+USE_LDAP = True
+# LDAP authentication support
+if USE_LDAP:
+    import ldap
+    from django_auth_ldap.config import LDAPSearch, PosixGroupType
+    
+    # LDAP settings
+    AUTH_LDAP_SERVER_URI = "ldap://foo.example.com"
+    AUTH_LDAP_BIND_DN = ""
+    AUTH_LDAP_BIND_PASSWORD = ""
+    AUTH_LDAP_USER_SEARCH = LDAPSearch(
+        "ou=People,o=ExampleCorp,c=US",
+        ldap.SCOPE_SUBTREE, "(uid=%(user)s)")
+    AUTH_LDAP_GROUP_SEARCH = LDAPSearch(
+        "ou=Groups,o=ExampleCorp,c=US",
+        ldap.SCOPE_SUBTREE, "(objectClass=posixGroup)")
+    AUTH_LDAP_GROUP_TYPE = PosixGroupType()
+    AUTH_LDAP_FIND_GROUP_PERMS = True
+    AUTH_LDAP_USER_ATTR_MAP = {"first_name": "givenName", 
+                               "last_name": "sn",
+                               "email": "mail"}
+    # Cache group memberships for an hour to minimize LDAP traffic
+    AUTH_LDAP_CACHE_GROUPS = True
+    AUTH_LDAP_GROUP_CACHE_TIMEOUT = 3600
+```
+
+####Configure Apache and mod_wsgi to serve the app
+Documentation to be written.
