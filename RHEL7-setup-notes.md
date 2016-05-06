@@ -220,7 +220,7 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/mwa2.service to
 ```
 MWA2 should be running shortly; you can check its status:
 ```
-[root@vmmunki system]# systemctl status mwa2
+[root@vmmunki]# systemctl status mwa2
 ● mwa2.service - MunkiWebAdmin2
    Loaded: loaded (/etc/systemd/system/mwa2.service; enabled; vendor preset: disabled)
    Active: active (running) since Fri 2016-05-06 09:52:02 PDT; 33s ago
