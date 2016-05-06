@@ -121,7 +121,7 @@ Running migrations:
 
 ####Create the superuser
 ```
-(mwa2_env)[root@vmmunki mwa2]# python mwa2/manage.py createsuperuser
+(mwa2_env)# python mwa2/manage.py createsuperuser
 Username (leave blank to use 'root'): root (or whatever you'd like)
 Email address: root@your.org
 Password: 
@@ -131,7 +131,7 @@ Superuser created successfully.
 
 ####Start the development web server
 ```
-(mwa2_env)[root@vmmunki mwa2]# python mwa2/manage.py runwsgiserver host=0.0.0.0 port=8080
+(mwa2_env)# python mwa2/manage.py runwsgiserver host=0.0.0.0 port=8080
 Validating models..
 System check identified no issues (0 silenced).
 May 04, 2016 - 22:49:41
@@ -175,6 +175,62 @@ if USE_LDAP:
     # Cache group memberships for an hour to minimize LDAP traffic
     AUTH_LDAP_CACHE_GROUPS = True
     AUTH_LDAP_GROUP_CACHE_TIMEOUT = 3600
+```
+
+####Configuring MWA2 to start at boot (systemctl-style)
+This is not a guide to systemd or systemctl, and I am no systemctl expert, so there may be "better" approaches here:
+#####Create a run script in the mwa2 directory
+```
+[root@vmmunki]# vi run_mwa2.sh
+```
+Be sure to replace the paths with the correct paths to your mwa2_env directory. Change the port number as desired/required:
+```
+#!/bin/sh
+
+/path/to/mwa2_env/bin/python /path/to/mwa2_env/mwa2/manage.py runwsgiserver port=8080 host=0.0.0.0
+```
+Make sure it's executable:
+```
+[root@vmmunki]# chmod a+x run_mwa2.sh
+```
+
+#####Create a systemd service file
+```
+[root@vmmunki]# vi /etc/systemd/system/mwa2.service
+```
+Again, alter the path to the mwa2_env match your specific path:
+```
+[Unit]
+Description=MunkiWebAdmin2
+Requires=httpd.service
+After=httpd.service
+
+[Service]
+ExecStart=/path/to/mwa2_env/run_mwa2.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+#####Tell systemd to load and run the mwa2.service
+```
+[root@vmmunki]# systemctl enable mwa2
+Created symlink from /etc/systemd/system/multi-user.target.wants/mwa2.service to /etc/systemd/system/mwa2.service.
+[root@vmmunki]# systemctl start mwa2
+```
+MWA2 should be running shortly; you can check its status:
+```
+[root@vmmunki system]# systemctl status mwa2
+● mwa2.service - MunkiWebAdmin2
+   Loaded: loaded (/usr/lib/systemd/system/mwa2.service; enabled; vendor preset: disabled)
+   Active: active (running) since Fri 2016-05-06 09:52:02 PDT; 33s ago
+ Main PID: 11070 (run_mwa2.sh)
+   CGroup: /system.slice/mwa2.service
+           ├─11070 /path/to/mwa2_env/run_mwa2.sh
+           └─11071 /path/to/mwa2_env/bin/python /path/to/mwa2_env/mwa2/manage.py runwsgiserver port=8080...
+
+May 06 09:52:02 vmmunki systemd[1]: Started MunkiWebAdmin2.
+May 06 09:52:02 vmmunki systemd[1]: Starting MunkiWebAdmin2...
 ```
 
 ####Configure Apache and mod_wsgi to serve the app
