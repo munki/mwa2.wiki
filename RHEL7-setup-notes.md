@@ -177,7 +177,7 @@ if USE_LDAP:
     AUTH_LDAP_GROUP_CACHE_TIMEOUT = 3600
 ```
 
-####Configuring MWA2 to start at boot (systemctl-style)
+####Configuring MWA2 to start at boot (systemd-style)
 This is not a guide to systemd or systemctl, and I am no systemctl expert, so there may be "better" approaches here:
 #####Create a run script in the mwa2 directory
 ```
