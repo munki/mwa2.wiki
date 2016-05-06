@@ -222,7 +222,7 @@ MWA2 should be running shortly; you can check its status:
 ```
 [root@vmmunki system]# systemctl status mwa2
 ● mwa2.service - MunkiWebAdmin2
-   Loaded: loaded (/usr/lib/systemd/system/mwa2.service; enabled; vendor preset: disabled)
+   Loaded: loaded (/etc/systemd/system/mwa2.service; enabled; vendor preset: disabled)
    Active: active (running) since Fri 2016-05-06 09:52:02 PDT; 33s ago
  Main PID: 11070 (run_mwa2.sh)
    CGroup: /system.slice/mwa2.service
