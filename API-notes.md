@@ -69,7 +69,7 @@ curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
 ##Replace an existing pkginfo item##
 curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
      -H "Content-Type: application/json" \
-     -X POST \
+     -X PUT \
      --data '{"name": "fakepkg", "catalogs": ["testing"], "display_name": "Example pkg"}' \
      http://localhost:8080/api/pkgsinfo/fakepkg-1.0.plist
 ```
