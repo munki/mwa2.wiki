@@ -91,3 +91,19 @@ curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
      -X DELETE \
      http://localhost:8080/api/pkgsinfo/fakepkg-1.0.plist
 ```
+
+#### UPLOADING A NEW PKG OR ICON:
+```
+curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
+     -X POST \
+     -F filename=apps/Firefox-52-0.dmg \
+     -F filedata=@/path/to/local_file.dmg \
+     http://localhost:8080/api/pkgs
+```
+alternately:
+```
+curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
+     -X POST \
+     -F filedata=@/path/to/local_file.png \
+     http://localhost:8080/api/icons/Firefox.png
+```
