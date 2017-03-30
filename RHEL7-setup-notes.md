@@ -1,9 +1,9 @@
 Following are some notes on installing MWA2 on RHEL7. Other Linux distros should be similar.
 
-####Install virtualenv
+#### Install virtualenv
 `easy_install virtualenv` or `pip install virtualenv`
 
-####Create a virtual environment for MWA2
+#### Create a virtual environment for MWA2
 ```
 # cd /some/path/you/want/to/use
 # virtualenv mwa2_env
@@ -11,7 +11,7 @@ New python executable in mwa2_env/bin/python
 Installing setuptools, pip, wheel...done.
 ```
 
-####Activate the virtual environment
+#### Activate the virtual environment
 ```
 # cd mwa2_env
 ```
@@ -21,7 +21,7 @@ If you aren't using bash as your interactive shell, type `bash` and hit return
 (mwa2_env)#
 ```
 
-####Install the Python dependencies
+#### Install the Python dependencies
 ```
 (mwa2_env)# pip install Django==1.9.1
 (mwa2_env)# pip install django-wsgiserver==0.8.0rc1
@@ -31,7 +31,7 @@ If you aren't using bash as your interactive shell, type `bash` and hit return
 (mwa2_env)# pip install django-auth-ldap
 ```
 
-####Fix django-webserver to work with Django 1.9.x
+#### Fix django-webserver to work with Django 1.9.x
 Edit `mwa2_env/lib/python2.7/site-packages/django_wsgiserver/management/commands/runwsgiserver.py`.  
 Change line 326 from: 
 ```python
@@ -42,7 +42,7 @@ to
         self.check(display_num_errors=True)
 ```
 
-####Clone the MWA2 code into the mwa2 virtual environment
+#### Clone the MWA2 code into the mwa2 virtual environment
 If you changed directories at any point, make sure you are in the mwa2_env directory:
 ```
 (mwa2_env)# cd /path/to/mwa2_env
@@ -60,7 +60,7 @@ Checking connectivity... done.
 Checking out files: 100% (452/452), done.
 ```
 
-####Clone the munkitools into the virtual environment
+#### Clone the munkitools into the virtual environment
 MWA2 makes use of `makecatalogs` from Munki. You can just copy it locally into the virtual environment, or you can do what we do here, which is to clone the entire Munki project here, which allows us to update `makecatalogs` easily with a future `git pull`.
 ```
 (mwa2_env)# git clone https://github.com/munki/munki.git
@@ -73,7 +73,7 @@ Resolving deltas: 100% (11208/11208), done.
 Checking connectivity... done.
 ```
 
-####Duplicate and edit settings.py
+#### Duplicate and edit settings.py
 ```
 (mwa2_env)# cp mwa2/munkiwebadmin/settings_template.py mwa2/munkiwebadmin/settings.py
 ```
@@ -95,7 +95,7 @@ Edit line 242 of `mwa2/munkiwebadmin/settings.py` to point `MAKECATALOGS_PATH` t
 MAKECATALOGS_PATH = '/path/to/mwa2_env/munki/code/client/makecatalogs'
 ```
 
-####Initialize the app database
+#### Initialize the app database
 ```
 (mwa2_env)# python mwa2/manage.py migrate
 Operations to perform:
@@ -119,7 +119,7 @@ Running migrations:
   Applying sessions.0001_initial... OK
 ```
 
-####Create the superuser
+#### Create the superuser
 ```
 (mwa2_env)# python mwa2/manage.py createsuperuser
 Username (leave blank to use 'root'): root (or whatever you'd like)
@@ -129,7 +129,7 @@ Password (again):
 Superuser created successfully.
 ```
 
-####Start the development web server
+#### Start the development web server
 ```
 (mwa2_env)# python mwa2/manage.py runwsgiserver host=0.0.0.0 port=8080
 Validating models..
@@ -140,12 +140,12 @@ cherrypy django_wsgiserver is running at http://0.0.0.0:8080/
 Quit the server with CONTROL-C.
 ```
 
-####Test the server
+#### Test the server
 In a web browser, navigate to `http://[hostname_or_ip_of_the_rhel7_box]:8080`
 
-###Optional/advanced
+### Optional/advanced
 
-####Configure LDAP authentication
+#### Configure LDAP authentication
 Edit lines 167-191 of `mwa2/munkiwebadmin/settings.py`.  
 See https://pythonhosted.org/django-auth-ldap/authentication.html#server-config for detailed documentation.  
 Be sure to set `USE_LDAP` to `True`.
@@ -177,9 +177,9 @@ if USE_LDAP:
     AUTH_LDAP_GROUP_CACHE_TIMEOUT = 3600
 ```
 
-####Configuring MWA2 to start at boot (systemd-style)
+#### Configuring MWA2 to start at boot (systemd-style)
 This is not a guide to systemd or systemctl, and I am no systemctl expert, so there may be "better" approaches here:
-#####Create a run script in the mwa2 directory
+##### Create a run script in the mwa2 directory
 ```
 [root@vmmunki]# vi run_mwa2.sh
 ```
@@ -194,7 +194,7 @@ Make sure it's executable:
 [root@vmmunki]# chmod a+x run_mwa2.sh
 ```
 
-#####Create a systemd service file
+##### Create a systemd service file
 ```
 [root@vmmunki]# vi /etc/systemd/system/mwa2.service
 ```
@@ -212,7 +212,7 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 ```
-#####Tell systemd to load and run the mwa2.service
+##### Tell systemd to load and run the mwa2.service
 ```
 [root@vmmunki]# systemctl enable mwa2
 Created symlink from /etc/systemd/system/multi-user.target.wants/mwa2.service to /etc/systemd/system/mwa2.service.
@@ -233,5 +233,5 @@ May 06 09:52:02 vmmunki systemd[1]: Started MunkiWebAdmin2.
 May 06 09:52:02 vmmunki systemd[1]: Starting MunkiWebAdmin2...
 ```
 
-####Configure Apache and mod_wsgi to serve the app
+#### Configure Apache and mod_wsgi to serve the app
 Documentation to be written.
