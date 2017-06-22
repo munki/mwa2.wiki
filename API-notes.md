@@ -86,7 +86,7 @@ curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
 
 #### DELETE:
 ```
-##Delete a new pkginfo item##
+##Delete a pkginfo item##
 curl -H "Authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=" \
      -X DELETE \
      http://localhost:8080/api/pkgsinfo/fakepkg-1.0.plist
