@@ -235,6 +235,8 @@ May 06 09:52:02 vmmunki systemd[1]: Starting MunkiWebAdmin2...
 
 #### Configure Apache and mod_wsgi to serve the app
 
+(notes by @dimaui)
+
 I will just be covering the mwa2 specific content and no the complete Apache setup.    
 This can probably be solved a lot nicer then the way I did it I am no python or apache expert.  
 ##### Copy the content here to your mwa2/munkiwebadmin/wsgi.py file and edit the paths.
