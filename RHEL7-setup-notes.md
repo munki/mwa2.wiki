@@ -234,4 +234,49 @@ May 06 09:52:02 vmmunki systemd[1]: Starting MunkiWebAdmin2...
 ```
 
 #### Configure Apache and mod_wsgi to serve the app
-Documentation to be written.
+
+I will just be covering the mwa2 specific content and no the complete Apache setup.    
+This can probably be solved a lot better then the way I did it I am no python or apache expert.  
+Copy the content here to your mwa2/munkiwebadmin/wsgi.py file and edit the paths.
+
+```
+import os, sys
+import site
+
+MUNKIWEBADMIN_ENV_DIR = '/usr/local/mwa2_env/'
+MY_ENV_DIR2 = '/usr/local/mwa2_env/mwa2/'
+# Use site to load the site-packages directory of our virtualenv
+site.addsitedir(os.path.join(MUNKIWEBADMIN_ENV_DIR, 'lib/python2.7/site-packages'))
+
+# Make sure we have the virtualenv and the Django app itself added to our path
+sys.path.append(MUNKIWEBADMIN_ENV_DIR)
+sys.path.append(MY_ENV_DIR2)
+sys.path.append(os.path.join(MY_ENV_DIR2, 'munkiwebadmin'))
+
+os.environ['DJANGO_SETTINGS_MODULE'] = 'munkiwebadmin.settings'
+
+import django
+django.setup()
+import django.core.handlers.wsgi
+application = django.core.handlers.wsgi.WSGIHandler()
+
+```
+Create your apache config.    
+Make sure to edit the paths, users and wsgi process to suite your needs.
+
+
+```
+#MWA2 PART
+<VirtualHost *:8080>
+   TraceEnable off
+   ServerName xxxxxxxx1337.company.com
+   WSGIScriptAlias / /usr/local/mwa2_env/mwa2/munkiwebadmin/wsgi.py
+   WSGIDaemonProcess companymwa user=munkiwebadmin group=munki
+   <Directory /usr/local/mwa2_env/mwa2/munkiwebadmin>
+        WSGIProcessGroup companymwa
+        WSGIApplicationGroup %{GLOBAL}
+        Order deny,allow
+        Allow from all
+   </Directory>
+</VirtualHost>
+```
