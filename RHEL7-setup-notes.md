@@ -265,12 +265,14 @@ application = django.core.handlers.wsgi.WSGIHandler()
 ```
 ##### Create your apache config.    
 Make sure to edit the paths, users and wsgi process to suite your needs.
+I run an environment with multipe mwa instances and a growing number of mwa2 instances as well as some other webapps.
+I need the WSGIDaemonProcess and WSGIProcessGroup for my setup to work proplerly without these i have no write access to the sqlite database within mwa2.
+
 
 
 ```
 #MWA2 PART
-<VirtualHost *:8080>
-   TraceEnable off
+<VirtualHost *:80>
    ServerName xxxxxxxx1337.company.com
    WSGIScriptAlias / /usr/local/mwa2_env/mwa2/munkiwebadmin/wsgi.py
    WSGIDaemonProcess companymwa user=munkiwebadmin group=munki
