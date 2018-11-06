@@ -269,7 +269,7 @@ I run an environment with multipe mwa instances and a growing number of mwa2 ins
 I need the WSGIDaemonProcess and WSGIProcessGroup for my setup to work proplerly without these i have no write access to the sqlite database within mwa2.
 
 
-
+###### RHEL / CentOS 6 using Apache 2.2
 ```
 #MWA2 PART
 <VirtualHost *:80>
@@ -281,6 +281,21 @@ I need the WSGIDaemonProcess and WSGIProcessGroup for my setup to work proplerly
         WSGIApplicationGroup %{GLOBAL}
         Order deny,allow
         Allow from all
+   </Directory>
+</VirtualHost>
+```
+
+###### RHEL / CentOS 7 using Apache 2.4
+```
+#MWA2 PART
+<VirtualHost *:80>
+   ServerName xxxxxxxx1337.company.com
+   WSGIScriptAlias / /usr/local/mwa2_env/mwa2/munkiwebadmin/wsgi.py
+   WSGIDaemonProcess companymwa user=munkiwebadmin group=munki
+   <Directory /usr/local/mwa2_env/mwa2/munkiwebadmin>
+        WSGIProcessGroup companymwa
+        WSGIApplicationGroup %{GLOBAL}
+        Require all granted
    </Directory>
 </VirtualHost>
 ```
