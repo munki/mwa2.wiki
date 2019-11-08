@@ -3,6 +3,8 @@ Following are some notes on installing MWA2 on RHEL7. Other Linux distros should
 #### Install virtualenv
 `easy_install virtualenv` or `pip install virtualenv`
 
+On CentOS 8, virtualenv can be installed by yum `yum install virtualenv`. You will also need to install Python version 2 so that you can later use use it for your virtual environment `yum install python2`. If you do not install python2 so you can use it for your virtual environment, you will have syntax errors later when you try to run mwas2/manage.py
+
 #### Create a virtual environment for MWA2
 ```
 # cd /some/path/you/want/to/use
@@ -10,6 +12,7 @@ Following are some notes on installing MWA2 on RHEL7. Other Linux distros should
 New python executable in mwa2_env/bin/python
 Installing setuptools, pip, wheel...done.
 ```
+On CentOS 8, you will need to have virtualenv create an environment running python 2.7 `virtualenv --python=python2.7 mwa2_env`. Without this step, you will have syntax errors later when you try to run mwas2/manage.py
 
 #### Activate the virtual environment
 ```
