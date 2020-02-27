@@ -1,4 +1,4 @@
-Following are some notes on installing MWA2 on RHEL7. Other Linux distros should be similar.
+Following are some notes on installing MWA2 on RHEL7. Other Linux distros should be similar. There are a few additional notes for other related distros.
 
 #### Install virtualenv
 `easy_install virtualenv` or `pip install virtualenv`
