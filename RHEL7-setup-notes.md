@@ -3,7 +3,7 @@ Following are some notes on installing MWA2 on RHEL7. Other Linux distros should
 #### Install virtualenv
 `easy_install virtualenv` or `pip install virtualenv`
 
-On CentOS 8, virtualenv can be installed by yum `yum install virtualenv`. You will also need to install Python version 2 so that you can later use use it for your virtual environment `yum install python2`. If you do not install python2 so you can use it for your virtual environment, you will have syntax errors later when you try to run mwas2/manage.py
+> On CentOS 8, virtualenv can be installed by yum `yum install virtualenv`. You will also need to install Python version 2 so that you can later use use it for your virtual environment `yum install python2`. If you do not install python2 so you can use it for your virtual environment, you will have syntax errors later when you try to run mwa2/manage.py
 
 #### Create a virtual environment for MWA2
 ```
@@ -12,7 +12,7 @@ On CentOS 8, virtualenv can be installed by yum `yum install virtualenv`. You wi
 New python executable in mwa2_env/bin/python
 Installing setuptools, pip, wheel...done.
 ```
-On CentOS 8, you will need to have virtualenv create an environment running python 2.7 `virtualenv --python=python2.7 mwa2_env`. Without this step, you will have syntax errors later when you try to run mwas2/manage.py
+> On CentOS 8, you will need to have virtualenv create an environment running python 2.7 `virtualenv --python=python2.7 mwa2_env`. Without this step, you will have syntax errors later when you try to run mwa2/manage.py
 
 #### Activate the virtual environment
 ```
@@ -240,12 +240,13 @@ May 06 09:52:02 vmmunki systemd[1]: Starting MunkiWebAdmin2...
 
 (notes by @dimaui)
 
-I will just be covering the mwa2 specific content and no the complete Apache setup.    
+I will just be covering the mwa2 specific content and not the complete Apache setup.    
 This can probably be solved a lot nicer then the way I did it I am no python or apache expert.  
 ##### Copy the content here to your mwa2/munkiwebadmin/wsgi.py file and edit the paths.
 
 ```
-import os, sys
+import os
+import sys
 import site
 
 MUNKIWEBADMIN_ENV_DIR = '/usr/local/mwa2_env/'
